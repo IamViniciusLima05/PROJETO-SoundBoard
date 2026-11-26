@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundBoard | Mesa de sons personalizável</title>
+  <meta name="description" content="Mesa de sons com botões personalizáveis, envio dos seus próprios áudios, volume por botão e atalhos de teclado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="marca"><span class="led" id="led" aria-hidden="true"></span>SOUND<b>BOARD</b></h1>
+    <div class="controles">
+      <label class="master">Volume geral <input type="range" id="master" min="0" max="100" value="80" aria-label="Volume geral"><output id="master-val">80</output></label>
+      <button class="btn" id="parar" title="Parar todos (Espaço)">■ Parar tudo</button>
+      <button class="btn" id="modo-editar" aria-pressed="false">✎ Editar</button>
+      <button class="btn destaque" id="novo">+ Novo som</button>
+    </div>
+  </header>
+
+  <p class="dica" id="dica">Toque nos botões ou use as teclas mostradas em cada um. No modo <b>Editar</b>, toque em um botão para mudar nome, cor, volume, tecla ou áudio.</p>
+
+  <main class="mesa" id="mesa" aria-label="Botões de som"></main>
+  <canvas class="onda" id="onda" height="60" aria-hidden="true"></canvas>
+
+  <dialog id="dlg" aria-labelledby="dlg-titulo">
+    <form method="dialog" class="form" id="form">
+      <div class="form__topo"><h2 id="dlg-titulo">Novo som</h2><button class="fechar" value="cancelar" formnovalidate aria-label="Fechar">×</button></div>
+      <label>Nome<input id="f-nome" required maxlength="18"></label>
+      <div class="linha">
+        <label>Tecla<input id="f-tecla" maxlength="1" placeholder="Ex.: Q" autocomplete="off"></label>
+        <label>Volume <output id="f-vol-val">80</output>%<input type="range" id="f-vol" min="0" max="100" value="80"></label>
+      </div>
+      <fieldset><legend>Cor</legend><div class="cores" id="f-cores"></div></fieldset>
+      <fieldset>
+        <legend>Áudio</legend>
+        <div class="fonte" role="radiogroup" aria-label="Origem do som">
+          <label><input type="radio" name="fonte" value="sint" checked> Som pronto</label>
+          <label><input type="radio" name="fonte" value="arquivo"> Meu arquivo</label>
+        </div>
+        <select id="f-sint" aria-label="Som pronto"></select>
+        <div id="f-arq-box" hidden>
+          <input type="file" id="f-arquivo" accept="audio/*">
+          <p class="arq-info" id="arq-info">MP3, WAV ou OGG de até 5 MB.</p>
+        </div>
+        <label class="check"><input type="checkbox" id="f-loop"> Tocar em repetição (loop)</label>
+        <button type="button" class="btn claro" id="ouvir">▶ Ouvir</button>
+      </fieldset>
+      <div class="form__rodape">
+        <button type="button" class="btn perigo" id="excluir" hidden>Excluir</button><span></span>
+        <button class="btn claro" value="cancelar" formnovalidate>Cancelar</button>
+        <button class="btn destaque" value="salvar">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* SoundBoard — mesa de som escura com pads iluminados */
+:root {
+  --fundo: #121214;
+  --painel: #1c1c21;
+  --borda: #2c2c33;
+  --texto: #f1f1f4;
+  --suave: #9a9aa8;
+  --acento: #c6ff3d;
+  --raio: 18px;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--fundo) radial-gradient(ellipse at top, #22222b, transparent 60%); color: var(--texto); font: 15px/1.5 "Space Grotesk", system-ui, sans-serif; min-height: 100vh; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+.topo { max-width: 1100px; margin: 0 auto; padding: 22px 20px 10px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.marca { margin: 0; font-size: 24px; letter-spacing: .12em; font-weight: 500; display: flex; align-items: center; gap: 12px; }
+.marca b { color: var(--acento); }
+.led { width: 12px; height: 12px; border-radius: 50%; background: #3a3a42; transition: .1s; }
+.led.on { background: var(--acento); box-shadow: 0 0 12px var(--acento); }
+.controles { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.master { display: flex; align-items: center; gap: 8px; color: var(--suave); font-size: 13px; background: var(--painel); border: 1px solid var(--borda); border-radius: 12px; padding: 6px 12px; }
+.master output { width: 26px; color: var(--texto); font-variant-numeric: tabular-nums; }
+input[type="range"] { accent-color: var(--acento); }
+.btn { border: 1px solid var(--borda); background: var(--painel); border-radius: 12px; padding: 9px 14px; cursor: pointer; font-weight: 500; }
+.btn:hover { border-color: #4a4a55; }
+.btn[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
+.btn.destaque { background: var(--acento); color: #15180c; border-color: var(--acento); font-weight: 700; }
+.btn.claro { background: #2a2a31; }
+.btn.perigo { background: #3a1d1d; border-color: #5c2a2a; color: #ffb3b3; }
+.dica { max-width: 1100px; margin: 0 auto; padding: 0 20px 16px; color: var(--suave); font-size: 14px; }
+
+.mesa { max-width: 1100px; margin: 0 auto; padding: 0 20px 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.pad { position: relative; aspect-ratio: 1; border: 0; border-radius: var(--raio); cursor: pointer; text-align: left; padding: 14px 14px 20px; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 28%, var(--painel)), var(--painel) 70%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 6px 0 #0a0a0c; transition: transform .06s, box-shadow .06s; }
+.pad:active, .pad.tocando { transform: translateY(4px); box-shadow: inset 0 0 0 2px var(--c), 0 2px 0 #0a0a0c, 0 0 30px color-mix(in srgb, var(--c) 45%, transparent); }
+.pad.tocando { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 55%, var(--painel)), color-mix(in srgb, var(--c) 18%, var(--painel))); }
+.pad__nome { font-weight: 700; font-size: 17px; line-height: 1.2; }
+.pad__rodape { display: flex; justify-content: space-between; align-items: end; gap: 6px; }
+.tecla { font-size: 13px; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); border-radius: 6px; padding: 0 7px; color: var(--c); font-weight: 700; }
+.pad__info { font-size: 12px; color: var(--suave); }
+.barra { position: absolute; left: 14px; right: 14px; bottom: 8px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: var(--c); }
+.pad .icone { position: absolute; right: 12px; top: 12px; font-size: 18px; opacity: .8; }
+body.editando .pad { animation: balanca .5s ease-in-out infinite alternate; }
+body.editando .pad:nth-child(2n) { animation-delay: -.25s; }
+@keyframes balanca { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
+.vazio { grid-column: 1 / -1; text-align: center; color: var(--suave); padding: 40px; border: 2px dashed var(--borda); border-radius: var(--raio); }
+.onda { display: block; width: min(1060px, calc(100% - 40px)); margin: 0 auto 40px; }
+
+dialog { background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 22px; padding: 0; width: min(460px, calc(100% - 20px)); max-height: calc(100vh - 20px); }
+dialog::backdrop { background: rgba(0, 0, 0, .65); }
+.form { padding: 20px; display: grid; gap: 12px; }
+.form__topo { display: flex; justify-content: space-between; align-items: center; }
+.form h2 { margin: 0; font-size: 20px; }
+.fechar { border: 0; background: #2a2a31; width: 36px; height: 36px; border-radius: 50%; font-size: 22px; cursor: pointer; }
+.form label { display: grid; gap: 4px; font-size: 13px; color: var(--suave); }
+.form input:not([type="range"]):not([type="radio"]):not([type="checkbox"]), .form select { background: #141417; border: 1px solid var(--borda); border-radius: 10px; padding: 9px 11px; width: 100%; color: var(--texto); }
+.linha { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+#f-tecla { text-transform: uppercase; text-align: center; font-weight: 700; }
+fieldset { border: 1px solid var(--borda); border-radius: 14px; padding: 10px 12px 12px; margin: 0; display: grid; gap: 10px; }
+legend { padding: 0 6px; color: var(--suave); font-size: 13px; }
+.cores { display: flex; flex-wrap: wrap; gap: 8px; }
+.cores button { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; background: var(--c); cursor: pointer; }
+.cores button[aria-pressed="true"] { border-color: var(--texto); }
+.fonte { display: flex; gap: 16px; }
+.fonte label, .check { display: flex !important; align-items: center; gap: 8px; color: var(--texto) !important; font-size: 14px !important; cursor: pointer; }
+.fonte input, .check input { accent-color: var(--acento); width: 17px; height: 17px; }
+.arq-info { margin: 4px 0 0; font-size: 13px; color: var(--suave); }
+#f-arquivo { font-size: 13px; }
+.form__rodape { display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--acento); color: #15180c; font-weight: 700; padding: 10px 18px; border-radius: 999px; z-index: 40; }
+
+@media (max-width: 560px) {
+  .topo { padding: 16px 14px 8px; }
+  .controles { width: 100%; }
+  .master { width: 100%; }
+  .master input { flex: 1; }
+  .controles .btn { flex: 1; padding: 9px 8px; }
+  .dica, .mesa { padding-left: 14px; padding-right: 14px; }
+  .mesa { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pad { padding: 10px; border-radius: 14px; }
+  .pad__nome { font-size: 14px; }
+  .pad__info { display: none; }
+  .pad .icone { font-size: 14px; right: 8px; top: 8px; }
+}
